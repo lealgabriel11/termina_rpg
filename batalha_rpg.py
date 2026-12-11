@@ -34,13 +34,14 @@ class Sistema:
         #TRUE = vez do jogador, FALSE = vez do monstro
         self.turno = True
 
-
+    def hud_vida(self):    
+        print(f"JOGADOR-HP: {self.jogador.vida}/{self.jogador.vida_max}, MONSTRO-HP: {self.monstro.vida}/{self.monstro.vida_max}")
 
     def batalha(self):
         while self.jogador.vida > 0 and self.monstro.vida > 0:
 
             os.system("cls")
-            print(f"JOGADOR-HP: {self.jogador.vida}/{self.jogador.vida_max}, MONSTRO-HP: {self.monstro.vida}/{self.monstro.vida_max}")
+            self.hud_vida()
 
             if self.turno == True:
                 
@@ -113,10 +114,12 @@ class Sistema:
         while True:
             try:
                 os.system("cls")
+                self.hud_vida()
+
                 for  i in items:
                     print(f"{i}: {items[i]["nome"]}, quantidade:{items[i]["quantidade"]}")
-        
-                            
+
+                  
                 escolha = int(input("digite o nome do item: "))
                             
                 if items[escolha]["quantidade"] >= 1:
@@ -140,6 +143,7 @@ class Sistema:
                     print(error)
                 sleep(2)
 
+   
 
 
 player = Jogador(dano_jogador=15, vida_jogador=200)
