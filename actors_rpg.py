@@ -1,18 +1,31 @@
 from random import randint
 
 class Jogador:
-    def __init__(self,vida_jogador: int,dano_jogador: int):
+    def __init__(self,vida_jogador: int ,dano_jogador: int):
 
-        self.vida = vida_jogador
+        
         self.vida_max = vida_jogador
+        self.vida = self.vida_max
         self.dano = dano_jogador
         self.estado_defesa = False
-
+    
+    
+    
     def ataque(self):
         dados = randint(1,15)
+        print("jogador atacou!")
+        
         return self.dano + dados
 
 
+    def alterar_vida_max(self,acrescimo_descrecimo):
+        
+        self.vida_max = max(1, self.vida_max + acrescimo_descrecimo)
+        self.vida = self.vida_max
+        
+    
+    
+    
     def defesa(self):
 
         if self.estado_defesa == False:
@@ -65,4 +78,4 @@ class Monstro:
     def receber_dano(self,dano_recebido):
         self.vida -= dano_recebido
 
-        print(f"mosntro recebeu {dano_recebido} de dano")
+        print(f"monstro recebeu {dano_recebido} de dano")

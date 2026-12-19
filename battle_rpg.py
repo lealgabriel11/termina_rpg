@@ -84,19 +84,26 @@ class Sistema:
                 self.turno = False
                 
             elif opc == 3:
-                self.inventario()
-                sleep(1)
-                self.turno = False
-                
-            else:
-                print("coloque uma tecla valida")
+                uso_inventario = self.inventario()
+               
+                if uso_inventario == True:
+                    self.turno = False
 
+                else:
+                    self.turno = True
+
+                sleep(1)
+            else:
+                print("coloque uma tecla valida!") 
+           
 
             sleep(1)
 
         except Exception as error:
-            print(f"ocorreu o error: {error}")
-            sleep(4)
+            if isinstance(error,ValueError):
+                print("coloque uma tecla valida")
+            
+            sleep(1)
 
  
     def turno_monstro(self):
@@ -116,23 +123,30 @@ class Sistema:
                 os.system("cls")
                 self.hud_vida()
 
+                print("0: sair")
                 for  i in items:
                     print(f"{i}: {items[i]["nome"]}, quantidade:{items[i]["quantidade"]}")
 
                   
                 escolha = int(input("digite o nome do item: "))
-                            
-                if items[escolha]["quantidade"] >= 1:
+
+                if escolha != 0:          
+                    if items[escolha]["quantidade"] >= 1:
         
-                    self.jogador.recuperar_vida(items[escolha]["cura"], items[escolha]["nome"])
+                        self.jogador.recuperar_vida(items[escolha]["cura"], items[escolha]["nome"])
             
-                    items[escolha]["quantidade"] -= 1
-                    break
-        
-                else:
+                        items[escolha]["quantidade"] -= 1
                     
-                    print("item selecionado nao possui quantidade suficiente") 
-                    sleep(2)
+                        return True
+
+                    else:
+
+                        print("item selecionado nao possui quantidade suficiente") 
+                        sleep(2)
+
+                else:
+
+                    return False
                     
 
             except Exception as error:
@@ -142,22 +156,3 @@ class Sistema:
                 else:
                     print(error)
                 sleep(2)
-
-   
-
-
-player = Jogador(dano_jogador=15, vida_jogador=200)
-
-inimigo = Monstro(vida_monstro=100, dano_monstro=20)
-
-sistema_batalha = Sistema(jogador=player, monstro=inimigo)
-
-
-batalhar = input("voce deseja batalhar, S/N: ").lower()
-
-if batalhar == "s":
-    sistema_batalha.batalha()
-    
-
-                                                                                                       
-
